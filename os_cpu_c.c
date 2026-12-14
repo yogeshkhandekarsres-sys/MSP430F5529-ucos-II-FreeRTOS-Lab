@@ -26,9 +26,7 @@ OS_STK *OSTaskStkInit(void (*task)(void *p_arg),
     *stk-- = (OS_STK)0x1515u;          /* R15 */
     *stk-- = (OS_STK)0x1414u;          /* R14 */
     *stk-- = (OS_STK)0x1313u;          /* R13 */
-    *stk-- = (OS_STK)0x1212u;          /* R12 (p_arg passed in R12 by TI ABI) */
-    *stk   = (OS_STK)p_arg;
-    stk--;
+    *stk-- = (OS_STK)p_arg;            /* R12 = first function argument (p_arg) */
     *stk-- = (OS_STK)0x1111u;          /* R11 */
     *stk-- = (OS_STK)0x1010u;          /* R10 */
     *stk-- = (OS_STK)0x0909u;          /* R9  */
