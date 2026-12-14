@@ -84,12 +84,3 @@ static void Task_GreenLED(void *p_arg)
         OSTimeDlyHMSM(0u, 0u, 0u, 500u);    /* Delay 500 ms           */
     }
 }
-
-/* ------------------ SYSTEM TICK ISR ----------------------- */
-#pragma vector = TIMER0_A0_VECTOR
-__interrupt void Timer0_A0_ISR(void)
-{
-    OSIntEnter();                           /* Notify uC/OS-II of ISR */
-    OSTimeTick();                           /* Process RTOS tick      */
-    OSIntExit();                            /* Context switch if needed*/
-}
