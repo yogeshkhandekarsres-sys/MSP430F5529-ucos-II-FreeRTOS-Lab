@@ -4,9 +4,14 @@ This template repository contains kernel source files, MSP430X hardware ports, a
 
 📁 Repository Structure
 
-Show Code
-Download diagram SVG
+MSP430F5529-ucos-II-FreeRTOS-Lab/
+├── uCOS-II/        # Micrium uC/OS-II (v2.93) kernel, MSP430 port files, os_cfg.h, and main.c
+├── FreeRTOS/       # FreeRTOS kernel, MSP430X port files, FreeRTOSConfig.h, and main.c
+├── .gitignore      # Excludes CCS build artifacts (Debug/, *.out, *.obj)
+└── README.md       # Setup and lab execution instructions
+
 • uCOS-II/: Contains the core uC/OS-II source (os_core.c, os_task.c, os_sem.c, os_q.c, etc.), architecture port files (os_cpu.h, os_cpu_c.c, os_cpu_a.asm), kernel configuration (os_cfg.h), and starter application (main.c).
+
 • FreeRTOS/: Contains the FreeRTOS kernel source (tasks.c, queue.c, list.c, timers.c, heap management), MSP430X port layer (port.c, portext.asm, portmacro.h), configuration header (FreeRTOSConfig.h), and starter application (main.c).
 
 ⚙️ Required Code Composer Studio (CCS) Settings
@@ -52,5 +57,7 @@ Step 3: Build, Flash, and Debug
 🛠️ Common Troubleshooting
 
 • Program hangs in _c_int00 or resets continuously: Check if the Watchdog Timer is disabled (WDTCTL = WDTPW | WDTHOLD;) at the start of main() before starting the RTOS scheduler.
+
 • Hard fault / stack corruption on first task switch: Double-check that both --code_model=large and --data_model=large are selected in Processor Options.
+
 • Unresolved symbol errors (OSStart, vTaskStartScheduler): Ensure all .c and .asm kernel files inside uCOS-II/ or FreeRTOS/ are included in the active CCS build (not grayed out/excluded).
