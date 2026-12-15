@@ -40,7 +40,6 @@ Step 1: Create Your Own Copy from This Template
 1. Click the green Use this template button at the top right of this GitHub repository and select Create a new repository.
 2. Name your repository (e.g., MSP430-RTOS-Practicals-<YourName>) and clone it to your lab workstation:bash
 git clone https://github.com/<your-username>/<your-repo-name>.git
-Use code with caution.
 
 Step 2: Set Up Your Lab Project
 
