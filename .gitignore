@@ -1,0 +1,53 @@
+# ==========================================
+# Code Composer Studio (CCS) & Eclipse Build
+# ==========================================
+Debug/
+Release/
+FLASH/
+RAM/
+*.out
+*.hex
+*.bin
+*.elf
+*.map
+*.obj
+*.o
+*.d
+*.pp
+*.lst
+*.asm
+*.rl
+*.tmp
+
+# CCS / Eclipse Workspace & Local Settings
+.metadata/
+.launches/
+.settings/
+*.ccsproject_bak
+*.cproject_bak
+*.project_bak
+ccsObjs.opt
+ccsCompiler.opt
+ccsLinker.opt
+
+# ==========================================
+# MSP430 & RTOS Specific
+# ==========================================
+syscfg/
+
+# Explicitly keep core RTOS config headers tracked
+!FreeRTOSConfig.h
+!os_cfg.h
+!app_cfg.h
+!includes.h
+
+# ==========================================
+# OS & Editor Clutter
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
